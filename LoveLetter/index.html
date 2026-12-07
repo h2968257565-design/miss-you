@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="一封手绘的情书。遇见你，是我平凡日子里最温柔的惊喜。">
+<meta name="theme-color" content="#fbfaf6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="情书 · Love Letter">
+<meta property="og:description" content="一封手绘的情书。我好想你 ♡ zzx">
+<meta property="og:site_name" content="Love Letter">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="情书 · Love Letter">
+<meta name="twitter:description" content="我好想你 ♡ zzx">
+<title>情书 · Love Letter</title>
+<style>
+  :root{
+    --paper:#fbfaf6;
+    --ink:#171717;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    min-height:100dvh;
+    overflow-x:hidden;
+    -webkit-text-size-adjust:100%;
+  }
+  .stage{
+    width:100%;
+    max-width:820px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+  }
+  .canvas{
+    width:100%;
+    max-height:82vh;
+    max-height:82dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  svg#art{
+    display:block;
+    width:100%;
+    height:auto;
+    max-height:82vh;
+    max-height:82dvh;
+    overflow:visible;
+    touch-action:manipulation;
+  }
+  /* 逐笔绘制：JS 直接写入 dasharray / dashoffset（兼容旧版微信 WebView） */
+  .ink{
+    stroke-dasharray:2000;
+    stroke-dashoffset:0;
+  }
+  @keyframes drawLine{from{stroke-dashoffset:2000;}to{stroke-dashoffset:0;}}
+  .fadeIn{opacity:0;animation:fadeInText .9s ease 2.6s both;}
+  @keyframes fadeInText{from{opacity:0;}to{opacity:1;}}
+  .msg{
+    margin-top:6px;
+    min-height:1.6em;
+    font-size:clamp(13px,3.4vw,17px);
+    letter-spacing:.06em;
+    color:#3a3a3a;
+    text-align:center;
+    opacity:0;
+    transform:translateY(8px);
+    transition:opacity .9s ease,transform .9s ease;
+    pointer-events:none;
+  }
+  .msg.show{opacity:1;transform:translateY(0);}
+  /* 完成后的克制微动画 */
+  .done #rose{animation:sway 5.5s ease-in-out 1.2s infinite;transform-origin:117px 65px;}
+  .done .twinkle-a{animation:twinkle 3.6s ease-in-out infinite;}
+  .done .twinkle-b{animation:twinkle 4.4s ease-in-out .9s infinite;}
+  .done .twinkle-c{animation:twinkle 5.2s ease-in-out 1.7s infinite;}
+  .done .breathe-a{animation:breathe 4.6s ease-in-out infinite;transform-origin:center;}
+  .done .breathe-b{animation:breathe 5.4s ease-in-out 1.3s infinite;transform-origin:center;}
+  #letterGroup{transition:transform .75s cubic-bezier(.22,.61,.36,1);}
+  .open #letterGroup{transform:translate(0,-10px);}
+  @keyframes sway{0%,100%{transform:rotate(0deg);}50%{transform:rotate(1.6deg);}}
+  @keyframes twinkle{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.55;transform:scale(.86);}}
+  @keyframes breathe{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+  @media (prefers-reduced-motion:reduce){
+    .ink{stroke-dashoffset:0!important;}
+    .done #rose,.done [class*=twinkle],.done [class*=breathe]{animation:none!important;}
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="canvas">
+    <svg id="art" viewBox="0 0 375 251" xmlns="http://www.w3.org/2000/svg"
+         role="img" aria-label="手绘信封、玫瑰与情书">
+      <g id="artRoot" fill="none" stroke="#171717" stroke-linecap="round" stroke-linejoin="round">
+        <!-- ==================== 第一层：信封后方结构 ==================== -->
+        <!-- 上方三角翻盖（尖三角，从信纸后露出） -->
+        <path id="backFlap" class="ink" data-scene="2" stroke-width="5.2"
+              d="M146,82 C160,63 172,51 182,47 C200,58 222,84 240,112"/>
+
+        <!-- 信封外轮廓：粗黑不规则四边形，向右下倾斜 -->
+        <!-- 上边缘与左侧边合并为一条连续 path，左上角(100,88)成为路径内部转折点，
+             避免两段独立路径的圆头端点在角上形成可见断口 -->
+        <path class="ink" data-scene="2" stroke-width="5.6" d="M248,120 C200,108 145,96 100,88 C96,112 94,142 95,165"/>
+        <path class="ink" data-scene="2" stroke-width="5.8" d="M95,165 C140,181 205,196 255,195"/>
+        <path class="ink" data-scene="2" stroke-width="5.6" d="M255,195 C256,170 252,142 248,120"/>
+
+        <!-- 左右折痕：位于信纸下层，被信纸白色填充覆盖 -->
+        <path class="ink" data-scene="3" stroke-width="4.6" d="M100,88 C112,103 126,118 138,128"/>
+        <path class="ink" data-scene="3" stroke-width="4.6" d="M248,120 C240,133 232,140 224,146"/>
+
+        <!-- ==================== 第二层：信纸 ==================== -->
+        <g id="letterGroup" data-scene="4">
+          <path id="paper" class="ink" stroke-width="4.4" fill="#fffefa"
+                d="M145,62 L248,95 L242,150 L135,130 Z"/>
+          <!-- 文字：使用系统字体渲染，保证中文清晰可读，随信纸轻微倾斜 -->
+          <g id="letterText" class="fadeIn" transform="rotate(9 190 110)">
+            <text x="190" y="100" text-anchor="middle"
+                  font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif"
+                  font-size="21" font-weight="700" fill="#171717" stroke="none"
+                  letter-spacing="1">我好想你</text>
+            <text x="190" y="128" text-anchor="middle"
+                  font-family="'Segoe Print','Bradley Hand','Comic Sans MS','PingFang SC',sans-serif"
+                  font-size="19" font-weight="600" fill="#171717" stroke="none"
+                  letter-spacing="1">♡ zzx</text>
+          </g>
+        </g>
+
+        <!-- ==================== 第三层：信封前方大三角封口 ==================== -->
+        <!-- 顶点(165,125)为尖锐山峰，位于信纸下缘之下，不遮挡文字 -->
+        <path class="ink" data-scene="3" stroke-width="5.8"
+              d="M95,165 C120,157 145,142 165,134 C190,144 222,172 255,195"/>
+
+        <!-- ==================== 第四层：玫瑰花（左上方） ==================== -->
+        <g id="rose" data-scene="1">
+          <!-- 主花苞螺旋：从右上起笔旋入中心 -->
+          <path class="ink" stroke-width="4.6" d="M131,17 C118,12 104,19 103,31 C102,42 112,50 121,46 C129,42 128,33 120,32 C115,31 113,37 117,40"/>
+          <!-- 右侧包瓣 -->
+          <path class="ink" stroke-width="4.6" d="M137,20 C147,24 149,38 141,47 C135,53 127,49 127,43"/>
+          <!-- 花杯 U 形 -->
+          <path class="ink" stroke-width="4.6" d="M103,45 C102,55 106,64 117,65 C128,64 132,55 131,45"/>
+          <!-- 左叶 -->
+          <path class="ink" stroke-width="4" d="M117,65 C111,66 103,66 99,71 C104,78 113,77 117,72"/>
+          <!-- 右叶 -->
+          <path class="ink" stroke-width="4" d="M118,64 C124,65 132,65 136,70 C131,77 122,76 118,71"/>
+          <!-- 花茎：短，插入信封 -->
+          <path class="ink" stroke-width="4.2" d="M117,72 C116,82 114,90 112,98"/>
+          <!-- 右上两条动感弧线 -->
+          <path class="ink" stroke-width="2.4" d="M148,22 C165,15 185,13 205,15"/>
+          <path class="ink" stroke-width="2.4" d="M146,32 C160,27 176,27 188,30"/>
+        </g>
+
+        <!-- ==================== 第五层：周围装饰 ==================== -->
+        <g id="decor" data-scene="5">
+          <!-- 左上闪光十字 -->
+          <path class="ink" stroke-width="3" d="M68,26 L68,50 M55,38 L81,38"/>
+          <circle class="ink" cx="60" cy="30" r="2.2" fill="#171717"/>
+          <circle class="ink" cx="76" cy="30" r="2.2" fill="#171717"/>
+          <circle class="ink" cx="60" cy="46" r="2.2" fill="#171717"/>
+          <circle class="ink" cx="76" cy="46" r="2.2" fill="#171717"/>
+          <!-- 左上四角星（细长） -->
+          <g class="twinkle-a"><path class="ink" stroke-width="3" d="M85,84 C86,92 87,96 89,98 C94,99 99,100 101,102 C96,104 91,105 89,107 C88,113 87,118 86,122 C85,116 84,111 82,107 C78,105 73,104 70,102 C75,100 80,99 82,97 C83,92 84,88 85,84 Z"/></g>
+          <!-- 左侧爱心 -->
+          <g class="breathe-b"><path class="ink" stroke-width="3.4" d="M50,116 C40,110 31,104 34,96 C37,89 46,90 50,97 C54,90 63,89 66,96 C69,104 60,110 50,116 Z"/></g>
+          <!-- 左下波浪弧 -->
+          <path class="ink" stroke-width="2.6" d="M18,160 C28,155 38,156 46,162"/>
+          <!-- 左下四点闪光 -->
+          <path class="ink" stroke-width="2.6" d="M60,132 L60,148 M52,140 L68,140"/>
+          <circle class="ink" cx="54" cy="134" r="2" fill="#171717"/>
+          <circle class="ink" cx="66" cy="134" r="2" fill="#171717"/>
+          <circle class="ink" cx="54" cy="146" r="2" fill="#171717"/>
+          <circle class="ink" cx="66" cy="146" r="2" fill="#171717"/>
+          <!-- 左下四角星 -->
+          <g class="twinkle-c"><path class="ink" stroke-width="3.2" d="M72,166 C73,178 74,183 76,186 C83,187 90,189 92,191 C85,193 78,194 76,196 C75,204 74,210 73,214 C72,207 71,201 69,196 C64,194 57,193 54,191 C61,189 68,187 70,185 C71,179 71,172 72,166 Z"/></g>
+          <!-- 底部大爱心 -->
+          <g class="breathe-b"><path class="ink" stroke-width="3.2" d="M114,199 C106,193 99,187 102,180 C105,174 112,175 114,181 C117,175 124,174 127,180 C130,187 122,193 114,199 Z"/></g>
+          <!-- 底部小爱心 -->
+          <g class="breathe-a"><path class="ink" stroke-width="2.8" d="M127,217 C121,212 116,207 118,203 C120,199 125,200 127,204 C129,200 134,199 136,203 C138,207 133,212 127,217 Z"/></g>
+          <!-- 底部十字 -->
+          <path class="ink" stroke-width="2.8" d="M155,190 C156,197 157,200 158,201 C164,202 168,203 170,204 C165,206 160,207 158,209 C157,215 156,220 155,223 C154,217 153,213 152,209 C147,207 143,206 141,204 C146,203 151,202 153,200 C154,196 154,193 155,190 Z"/>
+          <!-- 底部双弧线 -->
+          <path class="ink" stroke-width="2.4" d="M158,222 C160,232 168,240 180,243"/>
+          <path class="ink" stroke-width="2.4" d="M166,226 C168,234 175,240 184,242"/>
+          <!-- 底部弯月 -->
+          <path class="ink" stroke-width="4.4" d="M205,208 C197,216 198,228 208,233 C213,235 219,233 222,228 C210,225 206,216 205,208"/>
+          <!-- 右下大四角星 -->
+          <g class="twinkle-a"><path class="ink" stroke-width="3.4" d="M255,196 C256,209 257,215 259,218 C267,220 276,222 279,225 C271,227 263,228 260,231 C259,240 258,246 257,251 C256,243 255,236 253,231 C248,229 240,227 236,225 C244,222 252,220 254,217 C255,210 254,203 255,196 Z"/></g>
+          <!-- 右侧小圆点 -->
+          <circle class="ink" cx="270" cy="192" r="3" fill="#171717"/>
+          <!-- 右侧爱心 -->
+          <g class="breathe-a"><path class="ink" stroke-width="3" d="M305,131 C297,125 290,119 293,112 C296,106 303,107 305,113 C308,107 315,106 318,112 C321,119 313,125 305,131 Z"/></g>
+          <!-- 右侧四角星 -->
+          <g class="twinkle-b"><path class="ink" stroke-width="3" d="M280,103 C281,112 282,116 284,118 C290,119 296,121 298,123 C292,125 286,126 284,128 C283,135 282,140 281,144 C280,138 279,133 277,128 C272,126 266,125 263,123 C269,121 275,119 277,117 C278,112 279,107 280,103 Z"/></g>
+          <!-- 右上短弧双线 -->
+          <path class="ink" stroke-width="2.6" d="M310,143 C316,141 322,142 327,146"/>
+          <path class="ink" stroke-width="2.6" d="M312,150 C317,148 322,149 326,152"/>
+          <!-- 右侧闪光十字 -->
+          <path class="ink" stroke-width="2.6" d="M295,162 L295,178 M287,170 L303,170"/>
+          <circle class="ink" cx="289" cy="164" r="2" fill="#171717"/>
+          <circle class="ink" cx="301" cy="164" r="2" fill="#171717"/>
+          <circle class="ink" cx="289" cy="176" r="2" fill="#171717"/>
+          <circle class="ink" cx="301" cy="176" r="2" fill="#171717"/>
+          <!-- 右上竖十字 -->
+          <path class="ink" stroke-width="3.2" d="M235,44 C236,52 236,56 237,58 C243,59 247,60 249,61 C244,63 239,64 237,65 C236,71 235,76 234,80 C233,75 232,70 231,65 C226,64 222,63 220,61 C225,60 230,59 232,57 C233,52 234,48 235,44 Z"/>
+          <!-- 右上弯月 -->
+          <path class="ink" stroke-width="4.4" d="M255,44 C248,51 249,63 258,68 C263,71 269,69 272,64 C260,61 256,52 255,44"/>
+          <!-- 右上小圆点 -->
+          <circle class="ink" cx="252" cy="78" r="3" fill="#171717"/>
+          <!-- 右上小闪光 -->
+          <path class="ink" stroke-width="2.4" d="M265,84 C266,89 267,91 268,92 C271,93 273,94 274,95 C271,96 269,97 268,98 C267,102 266,105 265,107 C264,103 263,101 262,98 C259,97 257,96 256,95 C259,94 261,93 262,92 C263,89 264,87 265,84 Z"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="msg" id="msg">遇见你，是我平凡日子里最温柔的惊喜。</div>
+</main>
+
+<script>
+(function(){
+  var svg = document.getElementById('art');
+  var inks = svg.querySelectorAll('.ink');
+
+  // 逐笔绘制：统一 keyframes + 分组延迟。默认完整显示，动画仅为增强，
+  // 即使动画被浏览器跳过也能看到完整插画（兼容旧版微信 WebView / 后台标签）。
+  var sceneBase = {1:0.10, 2:0.90, 3:1.60, 4:2.30, 5:3.20};
+  var sceneStep = {1:0.08, 2:0.10, 3:0.10, 4:0.055, 5:0.042};
+  var sceneCount = {1:0, 2:0, 3:0, 4:0, 5:0};
+
+  inks.forEach(function(el){
+    var g = el.closest('[data-scene]');
+    var scene = g ? parseInt(g.getAttribute('data-scene'),10) : 2;
+    if(isNaN(scene)) scene = 2;
+    var i = sceneCount[scene]++;
+    var delay = sceneBase[scene] + i*sceneStep[scene];
+    var dur = (scene===2||scene===3) ? 0.85 : (scene===4 ? 0.55 : 0.5);
+    el.style.animation = 'drawLine ' + dur + 's cubic-bezier(.35,.05,.2,1) ' + delay + 's both';
+  });
+
+  // 完成后开启微动画
+  setTimeout(function(){ svg.classList.add('done'); }, 5400);
+  // 兜底：动画结束后强制所有笔画完整显示，防止个别浏览器动画状态异常
+  setTimeout(function(){
+    inks.forEach(function(el){ el.style.animation='none'; el.style.strokeDashoffset='0'; });
+  }, 5600);
+
+  // 点击信封：信纸上移 + 温柔文案淡入
+  var open = false;
+  var msg = document.getElementById('msg');
+  var hit = document.getElementById('artRoot');
+  function toggle(){
+    open = !open;
+    svg.classList.toggle('open', open);
+    msg.classList.toggle('show', open);
+  }
+  // 用 Pointer Events 统一处理，避免 touchend 与 click 在移动端重复触发
+  if(window.PointerEvent){
+    hit.addEventListener('pointerup', function(e){ e.preventDefault(); toggle(); });
+  }else{
+    hit.addEventListener('click', toggle);
+  }
+})();
+</script>
+</body>
+</html>
